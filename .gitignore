@@ -16,6 +16,18 @@ out/
 .DS_Store
 Thumbs.db
 
+# Python (backend-django)
+__pycache__/
+*.py[cod]
+*.pyo
+*.db
+*.sqlite
+*.sqlite3
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
 .vscode/
 
 .vscode/

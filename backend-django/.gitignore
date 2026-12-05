@@ -1,0 +1,30 @@
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Secrets locaux (seul .env.example est versionné)
+.env
+.env.*
+!.env.example
+
+# Base de données locale (aucun fichier DB dans le dépôt)
+*.db
+*.sqlite
+*.sqlite3
+
+# Outils et rapports
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.bandit
+*.log
+
+# Artefacts Django
+staticfiles/
+media/
+celerybeat-schedule*

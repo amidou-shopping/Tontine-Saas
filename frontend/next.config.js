@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 // On retire les slashs finaux pour éviter les destinations en double slash
-// (ex: http://localhost:3001//api/...) lorsque API_URL est mal renseignée.
-const API_URL = (process.env.API_URL || 'http://localhost:3001').replace(/\/+$/, '');
+// (ex: http://localhost:8000//api/...) lorsque API_URL est mal renseignée.
+const API_URL = (process.env.API_URL || 'http://localhost:8000').replace(/\/+$/, '');
 
 const nextConfig = {
   // Évite que Turbopack remonte jusqu'au répertoire home pour trouver le lockfile
@@ -11,13 +11,15 @@ const nextConfig = {
   },
 
   // Toutes les requêtes /api/* faites par le frontend (ex: fetch('/api/member/tontines'))
-  // sont transparentement redirigées vers l'API NestJS. Ça évite les soucis de
-  // CORS/cookies en dev et simplifie le code des composants clients.
+  // sont transparentement redirigées vers l'API Django. Django expose déjà ses
+  // routes sous /api : on conserve donc ce préfixe dans la destination.
+  // Le rewrite garde le navigateur sur localhost:3000, ce qui permet aux cookies
+  // de session (SameSite=Lax) de fonctionner sans configuration CORS.
   async rewrites() {
     return [
       {
         source: '/api/:path*',
-        destination: `${API_URL}/:path*`,
+        destination: `${API_URL}/api/:path*`,
       },
     ];
   },
