@@ -6,6 +6,12 @@
   body {
     @apply bg-canvas font-sans text-body text-ink antialiased;
   }
+
+  /* Microsoft Edge : masque l'œil natif pour ne pas doubler notre bouton. */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
 }
 
 @layer components {
