@@ -7,6 +7,7 @@ import { apiFetch, extraireMessageErreur, setSession } from '@/lib/api';
 import AuthCard from '@/components/ui/AuthCard';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
+import PasswordInput from '@/components/ui/PasswordInput';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -97,9 +98,8 @@ export default function LoginPage() {
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <Input
+        <PasswordInput
           label="Mot de passe"
-          type="password"
           required
           autoComplete="current-password"
           value={password}

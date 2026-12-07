@@ -7,6 +7,7 @@ import { apiFetch, extraireMessageErreur, setOtpUserId } from '@/lib/api';
 import AuthCard from '@/components/ui/AuthCard';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
+import PasswordInput from '@/components/ui/PasswordInput';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -100,9 +101,8 @@ export default function RegisterPage() {
           onChange={(e) => update('telephone', e.target.value)}
         />
 
-        <Input
+        <PasswordInput
           label="Mot de passe"
-          type="password"
           required
           minLength={8}
           autoComplete="new-password"
