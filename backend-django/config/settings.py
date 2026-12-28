@@ -271,6 +271,9 @@ REST_FRAMEWORK = {
         "auth": "5/min",
         "otp": "3/hour",
         "paiement": "20/min",
+        "mot_de_passe_oublie": "5/hour",
+        "mot_de_passe_reinitialiser": "10/hour",
+        "mot_de_passe_changer": "5/hour",
     },
     "EXCEPTION_HANDLER": "apps.core.exceptions.exception_handler",
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
@@ -294,6 +297,20 @@ SPECTACULAR_SETTINGS = {
 }
 
 API_DOCS_ENABLED = env.bool("API_DOCS_ENABLED", default=DEBUG)
+
+# ---------------------------------------------------------------------------
+# Réinitialisation du mot de passe
+# ---------------------------------------------------------------------------
+
+FRONTEND_BASE_URL = env(
+    "FRONTEND_BASE_URL", default="http://localhost:3000" if DEBUG else ""
+).rstrip("/")
+if not FRONTEND_BASE_URL and not DEBUG:
+    raise ImproperlyConfigured(
+        "FRONTEND_BASE_URL est obligatoire en production pour construire le "
+        "lien de réinitialisation du mot de passe."
+    )
+PASSWORD_RESET_TIMEOUT = env.int("PASSWORD_RESET_TIMEOUT", default=1800)
 
 # ---------------------------------------------------------------------------
 # Divers

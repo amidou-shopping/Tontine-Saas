@@ -9,9 +9,12 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from apps.accounts.serializers import (
+    ChangementMotDePasseSerializer,
     CodeTotpSerializer,
     ConnexionSerializer,
     InscriptionSerializer,
+    MotDePasseOublieSerializer,
+    ReinitialisationMotDePasseSerializer,
     Reponse2faConfirmationSerializer,
     Reponse2faSetupSerializer,
     ReponseConnexionSerializer,
@@ -24,6 +27,7 @@ from apps.accounts.serializers import (
     serialiser_utilisateur,
 )
 from apps.accounts.services import auth as service_auth
+from apps.accounts.services import password_reset as service_password_reset
 from apps.core.permissions import EstSuperAdmin
 
 
@@ -156,3 +160,46 @@ def desactiver_2fa(request):
         request.user, serialiseur.validated_data["code"]
     )
     return Response({"message": "2FA désactivée."})
+
+
+@extend_schema(request=MotDePasseOublieSerializer, responses={200: ReponseMessageSerializer})
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def mot_de_passe_oublie(request):
+    serialiseur = MotDePasseOublieSerializer(data=request.data)
+    # Réponse générique même si l'email est mal formé (anti-énumération).
+    if serialiseur.is_valid():
+        email = serialiseur.validated_data["email"]
+    else:
+        email = (request.data.get("email") or "") if isinstance(request.data, dict) else ""
+    service_password_reset.demander_reinitialisation(request, email)
+    return Response({"message": service_password_reset.MESSAGE_OUBLI})
+
+
+@extend_schema(request=ReinitialisationMotDePasseSerializer, responses={200: ReponseMessageSerializer})
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def mot_de_passe_reinitialiser(request):
+    serialiseur = ReinitialisationMotDePasseSerializer(data=request.data)
+    serialiseur.is_valid(raise_exception=True)
+    service_password_reset.reinitialiser_mot_de_passe(
+        request,
+        uidb64=serialiseur.validated_data["uid"],
+        token=serialiseur.validated_data["token"],
+        nouveau_mot_de_passe=serialiseur.validated_data["newPassword"],
+    )
+    return Response({"message": service_password_reset.MESSAGE_REINITIALISE})
+
+
+@extend_schema(request=ChangementMotDePasseSerializer, responses={200: ReponseMessageSerializer})
+@api_view(["POST"])
+def mot_de_passe_changer(request):
+    serialiseur = ChangementMotDePasseSerializer(data=request.data)
+    serialiseur.is_valid(raise_exception=True)
+    service_password_reset.changer_mot_de_passe(
+        request,
+        mot_de_passe_actuel=serialiseur.validated_data["currentPassword"],
+        nouveau_mot_de_passe=serialiseur.validated_data["newPassword"],
+        code_totp=serialiseur.validated_data.get("codeTotp"),
+    )
+    return Response({"message": service_password_reset.MESSAGE_CHANGE})
