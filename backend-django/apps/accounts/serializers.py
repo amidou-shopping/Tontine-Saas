@@ -71,6 +71,26 @@ class CodeTotpSerializer(SerializerStrict):
     )
 
 
+class MotDePasseOublieSerializer(SerializerStrict):
+    email = serializers.EmailField(error_messages={"invalid": "Email invalide."})
+
+
+class ReinitialisationMotDePasseSerializer(SerializerStrict):
+    uid = serializers.CharField()
+    token = serializers.CharField()
+    newPassword = serializers.CharField(trim_whitespace=False)
+
+
+class ChangementMotDePasseSerializer(SerializerStrict):
+    currentPassword = serializers.CharField(trim_whitespace=False)
+    newPassword = serializers.CharField(trim_whitespace=False)
+    codeTotp = serializers.RegexField(
+        MOTIF_CODE,
+        required=False,
+        error_messages={"invalid": "Le code 2FA doit contenir 6 chiffres."},
+    )
+
+
 # --- Schémas de réponse (documentation OpenAPI ; aucune logique) -------------
 
 

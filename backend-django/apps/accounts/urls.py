@@ -16,4 +16,19 @@ urlpatterns = [
     path("2fa/setup", views.preparer_2fa, name="preparer_2fa"),
     path("2fa/confirm", views.confirmer_2fa, name="confirmer_2fa"),
     path("2fa/disable", views.desactiver_2fa, name="desactiver_2fa"),
+    path(
+        "mot-de-passe-oublie",
+        views.mot_de_passe_oublie,
+        name="mot_de_passe_oublie",
+    ),
+    path(
+        "mot-de-passe-reinitialiser",
+        views.mot_de_passe_reinitialiser,
+        name="mot_de_passe_reinitialiser",
+    ),
+    path(
+        "mot-de-passe-changer",
+        views.mot_de_passe_changer,
+        name="mot_de_passe_changer",
+    ),
 ]

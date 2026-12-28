@@ -415,7 +415,42 @@ Indispensable avant toute écriture du frontend.
 Réponse **200** : `{ "message": "Déconnecté." }` et suppression du cookie de
 session.
 
-### 3.7 ➕ 2FA TOTP (SUPER_ADMIN)
+### 3.7 Mot de passe oublié / réinitialisation / changement
+
+#### `POST /api/auth/mot-de-passe-oublie` — public
+
+Corps : `{ "email": "..." }`. Réponse **200**, toujours identique :
+
+```json
+{ "message": "Si un compte existe pour cette adresse, un e-mail vient d'être envoyé." }
+```
+
+Même réponse pour un email inconnu, mal formé, un compte suspendu, inactif,
+non vérifié ou un `SUPER_ADMIN` (aucune énumération de comptes). Limites :
+5 demandes/heure/IP et 3 demandes/heure/email (429 générique). Un e-mail de
+réinitialisation est envoyé uniquement pour un compte éligible, via Celery.
+
+#### `POST /api/auth/mot-de-passe-reinitialiser` — public
+
+Corps : `{ "uid": "...", "token": "...", "newPassword": "..." }`.
+Réponse **200** : `{ "message": "Votre mot de passe a été réinitialisé." }`.
+Une seule erreur **400** dans tous les cas de lien invalide/expiré ou de compte
+inéligible : `{ "message": "Lien invalide ou expiré. Refaites une demande." }`.
+Limite : 10 tentatives/heure/IP. Aucune connexion automatique.
+
+#### `POST /api/auth/mot-de-passe-changer` — authentifié (session + CSRF)
+
+Corps : `{ "currentPassword": "...", "newPassword": "...", "codeTotp"?: "..." }`.
+`codeTotp` (6 chiffres) est obligatoire pour un `SUPER_ADMIN` et refusé avec
+`code: "2FA_REQUIRED"` / `"2FA_INVALIDE"`. Mot de passe actuel obligatoire,
+nouveau mot de passe différent et valide selon les validateurs Django. Session
+courante conservée, autres sessions invalidées. Limite : 5 tentatives/heure/utilisateur.
+
+> Le mot de passe d'un `SUPER_ADMIN` ne peut pas être réinitialisé par e-mail.
+> Il se change uniquement hors serveur avec
+> `python manage.py changer_mot_de_passe_super_admin <email>` (2FA conservée).
+
+### 3.8 2FA TOTP (SUPER_ADMIN)
 
 - `POST /api/auth/2fa/setup` (authentifié, SUPER_ADMIN) →
   `{ "otpauthUrl": "otpauth://totp/…", "secret": "…" }`.

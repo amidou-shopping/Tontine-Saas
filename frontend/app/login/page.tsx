@@ -98,13 +98,23 @@ export default function LoginPage() {
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <PasswordInput
-          label="Mot de passe"
-          required
-          autoComplete="current-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+        <div>
+          <PasswordInput
+            label="Mot de passe"
+            required
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <div className="mt-2 text-right">
+            <Link
+              href="/mot-de-passe-oublie"
+              className="rounded-pill text-meta font-semibold text-ink underline focus-ring"
+            >
+              Mot de passe oublié ?
+            </Link>
+          </div>
+        </div>
 
         {deuxFaRequise && (
           <Input

@@ -21,6 +21,8 @@ os.environ.setdefault("DJANGO_DEBUG", "False")
 os.environ.setdefault("SECURE_SSL_REDIRECT", "False")
 os.environ.setdefault("SESSION_COOKIE_SECURE", "False")
 os.environ.setdefault("CSRF_COOKIE_SECURE", "False")
+os.environ.setdefault("FRONTEND_BASE_URL", "http://localhost:3000")
+os.environ.setdefault("CELERY_TASK_ALWAYS_EAGER", "True")
 
 from .settings import *  # noqa: E402,F401,F403
 
