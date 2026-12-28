@@ -17,6 +17,7 @@ import Input from '@/components/ui/Input';
 import Modal from '@/components/ui/Modal';
 import Toast from '@/components/ui/Toast';
 import NotificationsSection from '@/components/NotificationsSection';
+import ChangerMotDePasseSection from '@/components/ChangerMotDePasseSection';
 import SupportButton from '@/components/SupportButton';
 
 interface Abonnement {
@@ -579,6 +580,10 @@ export default function ProfilPage() {
           </Button>
         </Card>
       )}
+
+      <ChangerMotDePasseSection
+        onSucces={(message) => setToast({ message, ton: 'succes' })}
+      />
 
       <NotificationsSection />
 
